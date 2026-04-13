@@ -1,0 +1,222 @@
+계산기 앱 만들기 HTML, CSS, JS
+새 채팅
+내 항목
+Gems
+채팅
+계산기 앱 만들기 HTML, CSS, JS
+클로드 인증번호 미수신 문제 해결
+올리브오일 유산균 섭취 궁합
+판교·광교 엄마 생신 데이트 코스
+증권사 보고서 CEO 보고용 요약
+분양가상한제가 뭐야?
+파워포인트 AI 도구 추천
+아웃룩 오프라인 모드 자동 해제 방법
+상품실 보고서 작성 피드백
+사모펀드 상품공급전략 발표 자료 다듬기
+구독 취소 및 환불 처리 안내
+영어 시험 응원
+초등학생 눈높이 축전기 직렬 연결
+
+설정 및 도움말
+Gemini와의 대화
+계산기 앱을 만들어줘
+
+계산기 앱을 개발하기 위한 가장 기본적인 HTML, CSS, JavaScript 코드를 작성해 드립니다. 이 코드를 각각의 파일로 저장하거나, 하나의 HTML 파일에 합쳐서 바로 실행해 볼 수 있습니다.
+
+1. HTML (index.html)
+계산기의 숫자 버튼과 화면 구조를 설정합니다.
+
+HTML
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>심플 계산기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" disabled>
+        <div class="buttons">
+            <button onclick="clearDisplay()" class="col-2">C</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button onclick="appendToDisplay('/')">/</button>
+            
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button onclick="appendToDisplay('*')">*</button>
+            
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button onclick="appendToDisplay('-')">-</button>
+            
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button onclick="appendToDisplay('+')">+</button>
+            
+            <button onclick="appendToDisplay('0')" class="col-2">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+            <button onclick="calculate()">=</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+2. CSS (style.css)
+계산기를 깔끔하고 보기 좋게 디자인합니다.
+
+CSS
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f4f4f9;
+    margin: 0;
+}
+
+.calculator {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.3);
+}
+
+#display {
+    width: 100%;
+    height: 50px;
+    font-size: 24px;
+    text-align: right;
+    margin-bottom: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+    border: none;
+    background: #eee;
+    border-radius: 5px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #555;
+    color: white;
+}
+
+button:hover {
+    background-color: #777;
+}
+
+button:active {
+    background-color: #999;
+}
+
+.col-2 {
+    grid-column: span 2;
+}
+
+button:nth-child(even) {
+    background-color: #666;
+}
+
+/* 연산자 버튼 색상 변경 */
+button:last-child {
+    background-color: #ff9500;
+}
+3. JavaScript (script.js)
+실제로 계산이 작동하도록 기능을 부여합니다.
+
+JavaScript
+const display = document.getElementById('display');
+
+// 화면에 숫자나 연산자 추가
+function appendToDisplay(input) {
+    display.value += input;
+}
+
+// 화면 초기화 (C 버튼)
+function clearDisplay() {
+    display.value = "";
+}
+
+// 마지막 한 글자 삭제 (DEL 버튼)
+function deleteLast() {
+    display.value = display.value.slice(0, -1);
+}
+
+// 결과 계산 (= 버튼)
+function calculate() {
+    try {
+        // eval 함수를 통해 문자열로 된 수식을 계산
+        display.value = eval(display.value);
+    } catch (error) {
+        display.value = "Error";
+    }
+}
+사용 방법
+위 코드들을 각각 index.html, style.css, script.js라는 이름으로 같은 폴더에 저장하세요.
+
+index.html 파일을 크롬이나 웨일 같은 웹 브라우저로 열면 계산기가 나타납니다.
+
+숫자를 누르고 연산자를 선택한 뒤 =을 누르면 결과가 나옵니다.
+
+계산기 앱 만들어
+
+웹 브라우저에서 바로 실행해 볼 수 있는 깔끔한 디자인의 계산기 앱 코드입니다. HTML, CSS, JavaScript 세 가지 파트로 나누어 작성했습니다.
+
+1. HTML (index.html)
+계산기의 화면과 버튼의 구조를 담당합니다.
+
+HTML
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>심플 웹 계산기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <input type="text" id="result" readonly placeholder="0">
+        </div>
+        <div class="buttons">
+            <button class="btn clear" onclick="clearDisplay()">C</button>
+            <button class="btn operator" onclick="appendToDisplay('/')">÷</button>
+            <button class="btn operator" onclick="appendToDisplay('*')">×</button>
+            <button class="btn delete" onclick="deleteLast()">DEL</button>
+            
+            <button class="btn" onclick="appendToDisplay('7')">7</button>
+            <button class="btn" onclick="appendToDisplay('8')">8</button>
+            <button class="btn" onclick="appendToDisplay('9')">9</button>
+            <button class="btn operator" onclick="appendToDisplay('-')">-</button>
+            
+            <button class="btn" onclick="appendToDisplay('4')">4</button>
+            <button class="btn" onclick="appendToDisplay('5')">5</button>
+            <button class="btn" onclick="appendToDisplay('6')">6</button>
+            <button class="btn operator" onclick="appendToDisplay('+')">+</button>
+            
+            <button class="btn" onclick="appendToDisplay('1')">1</button>
+            <button class="btn" onclick="appendToDisplay('2')">2</button>
+            <button class="btn" onclick="appendToDisplay('3')">3</button>
+            <button class="btn equal" onclick="calculate()">=</button>
+            
+            <button class="btn zero" onclick="appendToDisplay('0')">0</button>
+            <button class="btn" onclick="appendToDisplay('.')">.</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
